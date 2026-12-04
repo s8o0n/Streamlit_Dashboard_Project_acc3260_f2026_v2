@@ -13,7 +13,7 @@ st.header("Import")
 
 data = st.file_uploader("Upload a File", type=["csv", "xlsx", "xls"])
 
-st.write("Please upload a CSV or Excel file containing a column named 'Payment Amount' to show a filterable dataframe and perform a Benford analysis")
+st.write("Upload a CSV or Excel file containing a column named 'Payment Amount' to show a filterable dataframe and perform a Benford analysis")
 
 if data is not None:
 
