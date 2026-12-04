@@ -34,17 +34,29 @@ if data is not None:
     df.columns = df.columns.str.title()
 
     if "Account" in df.columns:
-        searchquery = st.text_input("Search by Account Number")
+        searchquerya = st.text_input("Search by Account Number")
         df["Account"] = df["Account"].astype(str)
-        if searchquery:
-            if searchquery in df["Account"].values:
-                df = df[df["Account"].str.contains(searchquery, case=False, na=False)]
-            elif searchquery not in df["Account"].values:
+        if searchquerya:
+            if df["Account"].astype(str).str.contains(searchquerya, na=False, regex=False).any():
+                df = df[df["Account"].str.contains(searchquerya, case=False, na=False)]
+            elif not df["Account"].astype(str).str.contains(searchquerya, na=False, regex=False).any():
                 st.write("Account number not found")
     elif "Account" not in df.columns:
         st.write("Search by Account Number")
         st.error("The uploaded file does not contain a column named 'Account'")
-    
+
+    if "Payment_Reference_Id" in df.columns:
+        searchquerypr = st.text_input("Search by Payment Reference ID")
+        df["Payment_Reference_Id"] = df["Payment_Reference_Id"].astype(str)
+        if searchquerypr:
+            if df["Payment_Reference_Id"].astype(str).str.contains(searchquerypr, na=False, regex=False).any():
+                df = df[df["Payment_Reference_Id"].str.contains(searchquerypr, case=False, na=False)]
+            elif not df["Payment_Reference_Id"].astype(str).str.contains(searchquerypr, na=False, regex=False).any():
+                st.write("Payment reference ID not found")
+    elif "Payment_Reference_Id" not in df.columns:
+        st.write("Search by Payment Reference ID")
+        st.error("The uploaded file does not contain a column named 'Payment Reference Id'")
+
     minamount = st.number_input("Minimum Payment", value=df["Payment_Amount"].min())
     maxamount = st.number_input("Maximum Payment", value=df["Payment_Amount"].max())
     df = df[(df["Payment_Amount"]>=minamount) & (df["Payment_Amount"]<=maxamount)]
