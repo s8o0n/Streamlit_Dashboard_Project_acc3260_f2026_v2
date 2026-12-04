@@ -25,8 +25,6 @@ if data is not None:
     df.columns = df.columns.str.replace(" ", "_")
     df.columns = df.columns.str.lower()
 
-    dfba = df.copy()
-
     if "payment_amount" not in df.columns:
         st.error("The uploaded file does not contain a column named 'Payment Amount'")
         st.stop()
@@ -34,6 +32,8 @@ if data is not None:
     st.header("Dataframe")
 
     df.columns = df.columns.str.title()
+
+    dfba = df.copy()
 
     if "Account" in df.columns:
         searchquerya = st.text_input("Search by Account Number")
