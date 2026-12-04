@@ -25,6 +25,8 @@ if data is not None:
     df.columns = df.columns.str.replace(" ", "_")
     df.columns = df.columns.str.lower()
 
+    dfba = df.copy()
+
     if "payment_amount" not in df.columns:
         st.error("The uploaded file does not contain a column named 'Payment Amount'")
         st.stop()
@@ -72,7 +74,7 @@ if data is not None:
     
     st.header("Benford Analysis")
 
-    benforddf = df.copy()
+    benforddf = dfba.copy()
     
     lead1 = abs(benforddf["Payment_Amount"].astype(float)*1000000).astype(int).astype(str).str.slice(0, 1).astype(int)
     lead2 = abs(benforddf["Payment_Amount"].astype(float)*1000000).astype(int).astype(str).str.slice(0, 2).astype(int)
@@ -217,7 +219,7 @@ if data is not None:
 
     st.header("Statistical Analysis")
 
-    stats = df["Payment_Amount"].describe()
+    stats = dfba["Payment_Amount"].describe()
     st.write("File Summary Statistics")
     st.dataframe(stats)
 
