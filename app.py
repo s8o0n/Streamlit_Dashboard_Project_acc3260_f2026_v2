@@ -18,10 +18,15 @@ st.write("Upload a CSV or Excel file containing a column named 'Payment Amount' 
 if data is not None:
 
     if data.name.endswith(".csv"):
-        df = pd.read_csv(data)
+        @st.cache_data
+        def load_data(data):
+            return pd.read_csv(data)
     elif data.name.endswith ((".xls", ".xlsx")):
-        df = pd.read_excel(data)
+        @st.cache_data
+        def load_data(data):
+            return pd.read_excel(data)
 
+    df = load_data(data)
     df.columns = df.columns.str.replace(" ", "_")
     df.columns = df.columns.str.lower()
 
@@ -234,3 +239,5 @@ if data is not None:
         file_name="Summary Statistics.csv",
         mime="text/csv",
         icon=":material/download:")
+elif data is None:
+    st.cache_data.clear()
